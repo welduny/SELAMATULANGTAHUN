@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Sayangku ✨</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-primary: #ff85a2;
+            --pink-soft: #fbb1bd;
+            --pink-bg: #fff0f3;
+            --gold: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--pink-bg);
+            color: #555;
+            overflow-x: hidden;
+        }
+
+        /* --- Animasi Background (Kupu-kupu & Hati) --- */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .element {
+            position: absolute;
+            font-size: 20px;
+            animation: moveUp 10s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(110vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Hero Section --- */
+        header {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255, 240, 243, 0.4), rgba(255, 240, 243, 0.4)), 
+                        url('https://images.unsplash.com/photo-1522673607200-164883eecd0c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            border: 2px solid white;
+            box-shadow: 0 10px 30px rgba(255, 133, 162, 0.2);
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--pink-primary);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #888;
+        }
+
+        /* --- Gallery Section --- */
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--pink-primary);
+            margin: 50px 0 30px;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+            background: linear-gradient(180deg, #fff, #fff7fb);
+        }
+
+        /* --- Interactive Letter --- */
+        .letter-section {
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: #fdfcf0;
+            margin: 0 auto;
+            border: 2px solid var(--pink-soft);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: 0.5s;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .envelope:hover {
+            background: #fff;
+            box-shadow: 0 15px 30px rgba(255, 133, 162, 0.3);
+        }
+
+        .envelope-text {
+            font-size: 1.2rem;
+            color: var(--pink-primary);
+            font-weight: 600;
+        }
+
+        #hidden-message {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            display: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Surprise Button --- */
+        .btn-surprise {
+            background: var(--pink-primary);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 133, 162, 0.4);
+            margin-top: 20px;
+        }
+
+        .btn-surprise:hover {
+            background: #ff4d7d;
+            transform: scale(1.05);
+        }
+
+        /* --- Background Video --- */
+        #bgVideo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        /* --- Entry Game Overlay --- */
+        .entry-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 245, 250, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            z-index: 250;
+        }
+
+        .entry-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 30px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .entry-card h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--pink-primary);
+            margin-bottom: 10px;
+        }
+
+        .entry-card p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .entry-card button {
+            background: var(--pink-primary);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .entry-card button:hover {
+            transform: translateY(-2px);
+            background: #ff4d7d;
+        }
+
+        .game-area {
+            margin-top: 20px;
+        }
+
+        .heart-field {
+            position: relative;
+            width: 100%;
+            min-height: 280px;
+            border-radius: 25px;
+            background: linear-gradient(180deg, rgba(255,245,250,0.95), rgba(255,220,235,0.95));
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .heart-field .heart {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease;
+        }
+
+        .heart-field .heart:hover {
+            transform: scale(1.2);
+        }
+
+        .scoreboard {
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            opacity: 0.9;
+            z-index: 150;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        #bgVideo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 900px) {
+            header {
+                height: auto;
+                padding: 80px 20px;
+            }
+            .hero-content {
+                padding: 30px;
+            }
+            h1 {
+                font-size: 3.5rem;
+            }
+            .section-title {
+                font-size: 2.5rem;
+                margin: 40px 0 20px;
+            }
+            .gallery-container {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+            .photo-card img {
+                height: 220px;
+            }
+            .letter-section {
+                padding: 70px 15px;
+            }
+            .envelope {
+                width: 260px;
+                height: 180px;
+            }
+            .entry-card {
+                max-width: 100%;
+            }
+            .heart-field {
+                min-height: 220px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                font-size: 14px;
+            }
+            header {
+                padding: 60px 15px;
+            }
+            .hero-content {
+                padding: 24px;
+            }
+            h1 {
+                font-size: 2.6rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+            .photo-card img {
+                height: 180px;
+            }
+            .letter-section {
+                padding: 50px 15px;
+            }
+            .envelope {
+                width: 90%;
+                height: 160px;
+            }
+            .entry-card {
+                padding: 20px;
+            }
+            .game-area {
+                margin-top: 18px;
+            }
+            .scoreboard {
+                font-size: 1rem;
+            }
+            .heart-field {
+                min-height: 180px;
+            }
+            .entry-card h2 {
+                font-size: 2.3rem;
+            }
+            .entry-card p,
+            .welcome-card p,
+            .game-message {
+                font-size: 0.95rem;
+            }
+            #bgVideo {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                z-index: -2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <video id="bgVideo" autoplay muted loop playsinline>
+        <source src="bg.mp4" type="video/mp4">
+    </video>
+    <audio id="bgAudio" src="somh.mp3" loop preload="auto"></audio>
+
+    <div class="floating-elements" id="bg-elements"></div>
+
+    <div class="entry-screen" id="entryScreen">
+        <div class="entry-card" id="entryCard">
+            <h2>Mini Game Spesial</h2>
+            <p>Klick hati-hati yang muncul untuk membuka halaman utama. Musik dan video sudah siap menemanimu!</p>
+            <button id="startButton" onclick="startGame()">Mulai Game</button>
+
+            <div class="game-area hidden" id="gameArea">
+                <div class="scoreboard">Klik hati: <strong id="scoreDisplay">0</strong>/10</div>
+                <div class="heart-field" id="heartField"></div>
+                <p id="gameMessage" style="margin-top: 16px; color: #777;">Tangkap semua hati sebelum habis waktunya.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainContent" style="display:none;">
+        <header>
+            <div class="hero-content">
+                <p class="subtitle">Spesial Untukmu</p>
+                <h1>Selamat Ulang Tahun!</h1>
+                <p style="color: var(--pink-primary); font-weight: 600;">Semoga harimu dipenuhi bunga dan tawa 🌸</p>
+            </div>
+        </header>
+
+        <section>
+        <h2 class="section-title">Galeri Kebahagiaan 📸</h2>
+        <div class="gallery-container">
+            <!-- Ganti URL Image dengan foto pacarmu -->
+            <div class="photo-card">
+                <img src="3.jpeg" alt="Us" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=60'">
+                <p style="margin-top: 10px; font-style: italic;">Momen Favorit 1</p>
+            </div>
+            <div class="photo-card">
+                <img src="2.jpeg" alt="Smile" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516589174184-c6848b11674c?auto=format&fit=crop&w=800&q=60'">
+                <p style="margin-top: 10px; font-style: italic;">Senyum Tercantikmu</p>
+            </div>
+            <div class="photo-card">
+                <img src="1.jpeg" alt="Forever" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=800&q=60'">
+                <p style="margin-top: 10px; font-style: italic;">Selamanya Bersamamu</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="letter-section">
+        <h2 class="section-title">Ada Pesan Untukmu...</h2>
+        <div class="envelope" id="envelope" onclick="openLetter()">
+            <span class="envelope-text">Klik Untuk Buka ❤️</span>
+        </div>
+
+        <div id="hidden-message">
+            <h3 style="font-family: 'Dancing Script'; font-size: 2rem; color: var(--pink-primary);">Hai Cantik,</h3>
+            <p>
+                Aku ingin mengucapkan betapa bersyukurnya aku memilikimu di hidupku. 
+                Semoga di usia yang baru ini, kamu semakin bahagia, sehat, dan semua mimpi-mimpimu menjadi nyata.
+                Terima kasih sudah menjadi alasan aku tersenyum setiap hari.
+            </p>
+            <p style="margin-top: 20px; font-weight: 600;">I Love You So Much! ❤️</p>
+            
+            <button class="btn-surprise" onclick="startSurprise()">Berikan Kejutan! ✨</button>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 50px; color: var(--pink-soft);">
+        <p>Created with Love by Yours Truly ❤️</p>
+    </footer>
+    </div>
+
+    <script>
+        // 1. Membuat elemen melayang secara dinamis (Hati, Kupu, Bunga)
+        const bgContainer = document.getElementById('bg-elements');
+        const icons = ['🦋', '❤️', '🌸', '✨', '💖', '🌷'];
+
+        function createFloatingElement() {
+            const el = document.createElement('div');
+            el.className = 'element';
+            el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            el.style.animationDuration = (Math.random() * 5 + 7) + 's';
+            
+            bgContainer.appendChild(el);
+
+            // Hapus elemen setelah animasi selesai agar tidak membebani memori
+            setTimeout(() => {
+                el.remove();
+            }, 12000);
+        }
+
+        // Interval pembuatan elemen
+        setInterval(createFloatingElement, 400);
+
+        // 2. Fungsi Membuka Surat
+        function openLetter() {
+            const envelope = document.getElementById('envelope');
+            const message = document.getElementById('hidden-message');
+            
+            envelope.style.transform = "scale(0.8) translateY(-20px)";
+            envelope.style.opacity = "0";
+            
+            setTimeout(() => {
+                envelope.style.display = "none";
+                message.style.display = "block";
+            }, 500);
+        }
+
+        // 3. Fungsi Surprise (Letusan elemen)
+        function startSurprise() {
+            for(let i=0; i<30; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'element';
+                    el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = '40px';
+                    el.style.animationDuration = '3s';
+                    el.style.zIndex = '100';
+                    bgContainer.appendChild(el);
+                }, i * 100);
+            }
+            alert("Happy Birthday Sayang! 🎉🎂");
+        }
+
+        // 4. Entry mini game and background music
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        let musicInterval = null;
+        let score = 0;
+        let gameInterval = null;
+        let gameActive = false;
+        const targetScore = 10;
+        const entryScreen = document.getElementById('entryScreen');
+        const gameArea = document.getElementById('gameArea');
+        const heartField = document.getElementById('heartField');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const gameMessage = document.getElementById('gameMessage');
+        const mainContent = document.getElementById('mainContent');
+        const bgAudio = document.getElementById('bgAudio');
+        const startButton = document.getElementById('startButton');
+
+        function startGame() {
+            audioContext.resume();
+            startButton.disabled = true;
+            startButton.textContent = 'Sedang Dimulai...';
+            setTimeout(() => {
+                startButton.classList.add('hidden');
+                gameArea.classList.remove('hidden');
+                gameMessage.textContent = 'Klik semua hati yang muncul, kamu punya waktu 20 detik.';
+                score = 0;
+                scoreDisplay.textContent = score;
+                gameActive = true;
+                createHeart();
+                gameInterval = setInterval(createHeart, 1200);
+                bgAudio.play();
+                setTimeout(() => {
+                    if (gameActive) return finishGame(false);
+                }, 20000);
+            }, 400);
+        }
+
+        function createHeart() {
+            if (!gameActive) return;
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            const size = Math.random() * 24 + 40;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.fontSize = `${size * 0.8}px`;
+            const x = Math.random() * (heartField.clientWidth - size);
+            const y = Math.random() * (heartField.clientHeight - size);
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.addEventListener('click', () => {
+                if (!gameActive) return;
+                heart.remove();
+                score += 1;
+                scoreDisplay.textContent = score;
+                playPopSound();
+                if (score >= targetScore) {
+                    finishGame(true);
+                }
+            });
+            heartField.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 2500);
+        }
+
+        function finishGame(won) {
+            if (!gameActive) return;
+            gameActive = false;
+            clearInterval(gameInterval);
+            if (won) {
+                gameMessage.textContent = 'Yeay! Kamu menang! Masuk ke halaman utama...';
+                createConfetti(60);
+                setTimeout(() => {
+                    entryScreen.style.display = 'none';
+                    mainContent.style.display = 'block';
+                }, 1300);
+            } else {
+                gameMessage.textContent = 'Waktu habis, coba lagi ya!';
+                startButton.textContent = 'Main Lagi';
+                startButton.disabled = false;
+                startButton.classList.remove('hidden');
+            }
+            heartField.innerHTML = '';
+        }
+
+        function startMusic() {
+            musicInterval = setInterval(() => {
+                const now = audioContext.currentTime;
+                const note = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                note.frequency.value = [440, 494, 523, 587, 659][Math.floor(Math.random() * 5)];
+                note.type = 'sine';
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.15, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+                note.connect(gain).connect(audioContext.destination);
+                note.start(now);
+                note.stop(now + 0.4);
+            }, 500);
+        }
+
+        function stopMusic() {
+            clearInterval(musicInterval);
+        }
+
+        function playPopSound() {
+            const now = audioContext.currentTime;
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(800, now);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(gain).connect(audioContext.destination);
+            osc.start(now);
+            osc.stop(now + 0.12);
+        }
+
+        function createConfetti(count) {
+            const colors = ['#ff85a2', '#ffd3e0', '#ffe3b5', '#ffb3c7', '#d4af37'];
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(confetti);
+
+                const duration = 3000 + Math.random() * 2000;
+                confetti.animate([
+                    { transform: `translateY(0px) rotate(${Math.random() * 360}deg)`, opacity: 1 },
+                    { transform: `translateY(110vh) translateX(${Math.random() * 100 - 50}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: duration,
+                    easing: 'ease-out'
+                });
+
+                setTimeout(() => confetti.remove(), duration + 100);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            entryScreen.style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
